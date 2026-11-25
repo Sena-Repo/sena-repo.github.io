@@ -119,7 +119,7 @@ FileSource（OpenList 服务器）
 2. `services/file_source.py` 根据根目录类型选择本地文件或 OpenList 适配器
 3. `services/scanner.py` 遍历根目录，识别会社/游戏/版本层级
 4. 文件名清洗：正则提取平台标识 `[PC]` `[KRKR]` `[RPG]` 等
-5. 支持的压缩格式：`.zip` `.rar` `.7z` `.tar` `.gz` `.xz` `.apk`
+5. 扫描支持的文件后缀：`.zip` `.rar` `.7z` `.tar` `.gz` `.xz` `.bz2` `.apk` `.ipa`（不区分大小写）
 6. `services/importer.py` 将扫描结果写入数据库，新增/更新/标记孤立记录
 
 ### 下载流程

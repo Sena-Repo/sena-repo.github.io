@@ -17,7 +17,7 @@ Sena Repo 客户端（浏览、搜索、下载、解压、Steam 集成）
 ## 适合场景
 
 - 你已经把视觉小说资源集中放在 NAS、服务器、本地挂载盘或 OpenList 目录中。
-- 你希望多设备访问同一套游戏库，并按平台选择 PC、KRKR、Tyranor、ONS 或 Android 直装版本。
+- 你希望多设备访问同一套游戏库，并按平台选择 PC、手机模拟器（KRKR、ONS、Ty 等）、安卓直装或 iOS 版本。
 - 你想给游戏补充封面、背景、简介、标签、会社、发售日和外部资料 ID。
 - 你需要集中维护 Steam 补丁包，并让客户端按本机 Steam `steamapps` 自动匹配。
 - 你想把 Sena Repo 里的下载版本推送到 LunaBox 或 ReinaManager 继续下载、入库。
