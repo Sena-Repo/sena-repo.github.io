@@ -489,7 +489,9 @@ oauth:
       numeric_user_id: true
 ```
 
-Hikarinagi 开发者后台需为应用启用 `user:read`，服务端在验证 ID token 后通过 `/v3/user/me` 读取数字用户 ID，用于管理员预绑定和首次授权登录。旧配置也会补入此必需权限；旧授权需重新授权，新权限不会自动附加到原令牌。已有绑定会在下一次成功授权时补全数字 ID，无需数据库迁移。
+Hikarinagi 开发者后台需为应用启用 `user:read`。服务端验证 ID token 后，通过 [`GET /v4/me`](https://www.hikarinagi.org/developers/api/v4/me.get) 读取 `data.id`，用于管理员预绑定和首次授权登录。已有绑定会在下一次成功授权时补全数字 ID，无需数据库迁移。
+
+[从 v3 迁移到 v4](https://www.hikarinagi.org/developers/guide/migration) 不需要重新注册应用或重新授权。只有原令牌缺少 `user:read` 时，才需要启用该权限并重新授权；更新配置不会给已签发的令牌追加权限。
 
 ### 数据目录结构
 

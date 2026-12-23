@@ -35,6 +35,8 @@ NextMoe 默认通过 OAuth 免密绑定：在服务器选择界面点「使用 N
 
 Hikarinagi 也可在「我的 → 个人信息」绑定。绑定后，服务端会加密保存该账号的 Hikarinagi 令牌并自动续期，单条目搜索和手动刮削使用用户自己的授权；未绑定时回退到 `scrapers.hikarinagi_client_id` / `client_secret`。用户授权失效时会提示重新授权，定时扫描仍使用服务端应用凭据。
 
+Hikarinagi 刮削使用 [开放接口 v4](https://www.hikarinagi.org/developers/guide/migration)，原有条目编号继续有效。搜索时，纯数字表示 Hikarinagi 游戏编号；`v17`、`bgm123`、`steam123` 分别按 VNDB、Bangumi 和 Steam 编号查询。外部编号对应多款游戏时，自动匹配不会直接采用第一条。发售日期保留资料源提供的精度，例如 `2016` 或 `2016-07`。
+
 服务端可以通过环境变量或 `/data/config.yaml` 配置这些项；客户端「设置 → 服务端 → 扫描设置」的「刮削源」区域可以保存 Bangumi / VNDB Token、配置代理、NextMoe 密钥与补丁名称来源，并设置批量自动刮削的字段来源规则（封面用哪个源、简介用哪个源等）。
 
 ## 别名自动填充
