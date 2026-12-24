@@ -86,6 +86,26 @@ senacli restore sena-backup-20260915-153000.zip -y
 
 `backup` / `restore` 用于导出和恢复服务端数据：游戏库与文件源（OpenList）、账号（含 NextMoe 绑定）、补丁规则/类型关键词/补丁库目录、平台分类、扫描与刮削设置（含 NextMoe 模式与 API Key）与自定义分类正则，可选是否包含封面/背景/头像。备份含明文凭据，请妥善保管；备份格式只接受当前版本，旧备份需用当前版本重新导出。`--scope` 支持 `all`（默认）、`library`（仅游戏库与账号）、`patch`（仅补丁规则）。恢复时会依次询问恢复范围、已存在条目如何处理、已有图片如何处理，`-y` 表示全部使用默认值；恢复前会为数据库、补丁索引与设置文件创建安全快照，失败时自动回滚。完整说明见 [备份与恢复](/server/backup)。
 
+## 授权客户端更新服务端
+
+使用标准安装脚本部署在 Linux + systemd 上时，先在宿主机手动升级到包含 `update-access` 命令的版本。若使用开发版，执行 `sudo senacli update --channel dev`。然后用部署者的系统账号管理授权（把 `alice` 换成实际的 **Sena Repo 管理员用户名**）：
+
+```bash
+sudo senacli update-access grant alice
+sudo senacli update-access list
+sudo senacli update-access revoke alice
+```
+
+`grant` 会配置 `sena-repo-updater.socket` 和 `sena-repo-updater.service`。更新程序只在收到本机请求时启动，独立于主服务运行。它使用安装时的服务环境和程序目录，不需要客户端传递 SSH、sudo 密码或任意命令。程序目录应归 root 管理，服务账号只需对数据目录有读写权限。Docker 只显示宿主机更新指引。
+
+未单独授权的管理员、普通用户和匿名访客不能在客户端执行更新。服务端会核对管理员角色、当前会话和本机授权。修改管理员用户名、密码或第三方绑定后，原授权会失效，需要部署者再次授权。授权名单保存在安装目录，不随游戏库备份转移。
+
+客户端从官方 GitHub Releases 获取已发布的版本，开发版跟随 `dev-release`，不直接安装尚未发布的主分支提交。更新程序重新核对版本、通道与完整提交号；目标已变化、版本过旧、不支持更新协议或安装源为自定义仓库时，停止切换。需要服务器能访问 GitHub API、Git 更新源和必要的 Python 依赖源。
+
+开始前请等待扫描、刮削和备份恢复结束。更新期间暂停写入，重启时短暂断开。安装目录需有空间存放备份和新程序，备份后应至少留出 1 GiB。程序会校验数据库、配置、封面、背景与头像快照。新版本启动后会核实 `/api/health` 返回的实际版本；失败时尝试恢复之前的程序、数据库和配置并重新启动。
+
+私有快照位于安装目录的 `update-backups/<任务号>/`，默认 `/opt/sena-repo/update-backups/`，包含原始数据库和敏感配置，仅供部署者在本机恢复，不能通过普通 `senacli restore` 导入。确认升级稳定后可由部署者按需整理旧快照。出现「需要手动恢复」或无法重连时，在宿主机查看 `journalctl -u sena-repo-updater.service -u sena-repo.service -n 100`，核实服务与备份后再处理。
+
 ## 裸机更新与卸载
 
 ```bash
