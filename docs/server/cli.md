@@ -33,9 +33,11 @@ Docker 容器内不能直接更新或卸载宿主机服务；`senacli update` / 
 | `senacli scan` | 扫描所有目录 |
 | `senacli scan --root-id 1` | 只扫描指定根目录，可重复传入 |
 | `senacli scan --scrape missing` | 扫描后补齐缺失元数据 |
-| `senacli scan --sources hikarinagi,vndb_kana` | 只使用指定刮削源 |
+| `senacli scan --root-id 1 --scrape missing --sources hikarinagi,vndb_kana` | 只在指定目录扫描成功后，用已启用的指定来源补齐资料 |
 
 刮削模式包括 `none`、`missing`、`overwrite`、`metadata`、`images`。
+
+`--root-id` 同时限制扫描和后续刮削。关闭批量刮削的目录仍可扫描，但不会写入自动刮削的资料。CLI 使用服务端应用凭据，NextMoe 不能与其他来源混用。详见[模式与匹配规则](../features/metadata-scraping#批量刮削)。
 
 ## 历史目录条目修复
 
