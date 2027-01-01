@@ -1,6 +1,6 @@
 # Sena Repo 客户端使用说明书
 
-Sena Repo 客户端用于连接 Sena Repo 服务端，浏览游戏库、下载并解压游戏、导入 Steam 非 Steam 游戏，以及注入 Steam 汉化补丁。当前支持 Windows、Android 和 Linux。
+Sena Repo 客户端用于连接 Sena Repo 服务端，浏览游戏库、下载并解压游戏。当前提供 Windows、Android、Linux 客户端和 macOS 开发预览版。
 
 ## 目录
 
@@ -26,9 +26,18 @@ Sena Repo 客户端用于连接 Sena Repo 服务端，浏览游戏库、下载�
 |------|------|------|
 | Windows | `.exe` 安装包 / `.zip` 便携版 | 推荐安装版；便携版解压后直接运行 |
 | Android | `.apk` | 需要授予文件访问权限 |
+| macOS | `.dmg` | 开发版预览，macOS 12 及以上，Apple Silicon 和 Intel 共用一个安装包 |
 | Linux | `.AppImage` | 适合桌面 Linux / 掌机系统 |
 
 Windows 和 Linux 客户端内置 7zip-zstd 解压组件。Android 使用应用内下载与解压流程，不显示 Steam 相关功能。
+
+### macOS 预览版
+
+1. 在[下载页](/download)选择「开发版 → macOS」，打开下载的 DMG，将 **Sena Repo** 拖入「应用程序」，然后推出磁盘映像。
+2. 从「应用程序」启动。预览版使用临时签名，未经 Apple 公证。如果系统提示无法验证开发者，确认文件来自本项目后，可在「系统设置 → 隐私与安全性」中为这一次打开选择「仍要打开」。macOS 12 的对应入口是「系统偏好设置 → 安全性与隐私 → 通用」。
+3. 连接 NAS 时允许局域网访问，选择可写的本地下载目录。使用已有的 Sena Repo 服务端和账号即可。普通用户可以登录、浏览和下载，管理操作沿用服务端权限。
+
+预览版内置 aria2 与 7-Zip，下载后可以在 Finder 中打开目录。请优先选择适合 Mac 的游戏版本；下载和解压不会让 Windows `.exe` 变成 Mac 应用。解压仍拒绝含符号链接的压缩包，部分原生 `.app` 可能受此限制。非 Steam 快捷方式导入暂限 Windows 和 Linux。
 
 ---
 

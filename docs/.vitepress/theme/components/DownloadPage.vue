@@ -145,6 +145,9 @@ function classify(name: string): AssetMeta | null {
   if (/^Sena-Repo_Android_.+_universal\.apk$/.test(name)) {
     return { platform: 'Android', arch: '通用', os: 'android', note: '通用安装包，首次使用需授予「所有文件访问」权限。', order: 3 }
   }
+  if (/^Sena-Repo_macOS_dev-[0-9a-f]{7}_universal\.dmg$/.test(name)) {
+    return { platform: 'macOS', arch: 'Apple Silicon / Intel', os: 'macos', note: 'macOS 12+ 预览版，临时签名，未经 Apple 公证。', order: 3.5 }
+  }
   if (/^Sena-Repo_Linux_.+_amd64\.AppImage$/.test(name)) {
     return { platform: 'Linux', arch: 'amd64', os: 'linux', note: '桌面 / 掌机通用，赋予可执行权限后运行。', order: 4 }
   }
@@ -210,6 +213,7 @@ const osFilters = [
   { value: 'all', label: '全部' },
   { value: 'windows', label: 'Windows' },
   { value: 'android', label: 'Android' },
+  { value: 'macos', label: 'macOS' },
   { value: 'linux', label: 'Linux' },
   { value: 'server', label: '服务端' }
 ]
